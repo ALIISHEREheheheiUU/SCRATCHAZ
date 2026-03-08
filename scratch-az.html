@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scratch Öyrən — Azərbaycanca Tam Kurs</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #FF6B35;
+    --secondary: #FFD23F;
+    --accent: #06D6A0;
+    --blue: #118AB2;
+    --purple: #7B2FBE;
+    --dark: #1A1A2E;
+    --card-bg: #ffffff;
+    --text: #2d2d2d;
+    --light-bg: #FFF8F0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Nunito', sans-serif; background: var(--light-bg); color: var(--text); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(26,26,46,0.97); backdrop-filter: blur(10px);
+    padding: 0 2rem; display: flex; align-items: center;
+    justify-content: space-between; height: 64px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; font-family: 'Baloo 2', cursive; font-size: 1.4rem; font-weight: 800; color: white; text-decoration: none; }
+  .nav-logo span { color: var(--secondary); }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--secondary); }
+  .nav-cta { background: var(--primary) !important; color: white !important; padding: 8px 20px; border-radius: 50px; font-weight: 700 !important; }
+
+  .hero {
+    min-height: 100vh; background: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+    display: flex; align-items: center; padding: 80px 2rem 2rem; position: relative; overflow: hidden;
+  }
+  .hero::before { content: ''; position: absolute; top: -50%; right: -20%; width: 700px; height: 700px; background: radial-gradient(circle, rgba(255,107,53,0.15) 0%, transparent 70%); border-radius: 50%; }
+  .hero-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,210,63,0.15); border: 1px solid rgba(255,210,63,0.4); color: var(--secondary); padding: 6px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 700; margin-bottom: 1.5rem; }
+  .hero h1 { font-family: 'Baloo 2', cursive; font-size: 3.5rem; font-weight: 800; color: white; line-height: 1.15; margin-bottom: 1.5rem; }
+  .hero h1 .highlight { color: var(--primary); }
+  .hero-desc { color: rgba(255,255,255,0.75); font-size: 1.1rem; line-height: 1.7; margin-bottom: 2rem; }
+  .hero-stats { display: flex; gap: 2rem; margin-bottom: 2.5rem; }
+  .stat-num { font-family: 'Baloo 2', cursive; font-size: 2rem; font-weight: 800; color: var(--secondary); display: block; }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); font-weight: 600; }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), #e55a2b); color: white; padding: 14px 32px; border-radius: 50px; font-weight: 800; font-size: 1rem; text-decoration: none; transition: all 0.3s; box-shadow: 0 6px 25px rgba(255,107,53,0.45); display: inline-flex; align-items: center; gap: 8px; }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 35px rgba(255,107,53,0.6); }
+  .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.4); padding: 14px 32px; border-radius: 50px; font-weight: 700; font-size: 1rem; text-decoration: none; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-img-container { position: relative; width: 100%; max-width: 500px; }
+  .hero-main-img { width: 100%; border-radius: 20px; box-shadow: 0 30px 80px rgba(0,0,0,0.5); border: 3px solid rgba(255,255,255,0.1); object-fit: cover; height: 340px; }
+  .floating-card { position: absolute; background: white; border-radius: 16px; padding: 12px 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 700; animation: float 3s ease-in-out infinite; }
+  .floating-card.card1 { top: -20px; right: -20px; color: var(--purple); }
+  .floating-card.card2 { bottom: -20px; left: -20px; color: var(--blue); animation-delay: 1.5s; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  .scratch-blocks { position: absolute; top: 10px; left: -30px; display: flex; flex-direction: column; gap: 6px; opacity: 0.85; }
+  .sblock { padding: 8px 14px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; color: white; white-space: nowrap; }
+
+  .section { padding: 5rem 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-tag { display: inline-block; background: rgba(255,107,53,0.12); color: var(--primary); padding: 5px 15px; border-radius: 50px; font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem; }
+  .section-title { font-family: 'Baloo 2', cursive; font-size: 2.5rem; font-weight: 800; color: var(--dark); line-height: 1.2; margin-bottom: 1rem; }
+  .section-desc { color: #666; font-size: 1.05rem; line-height: 1.7; max-width: 600px; margin-bottom: 3rem; }
+
+  .what-scratch { background: white; }
+  .what-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .what-img { position: relative; }
+  .what-img img { width: 100%; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); object-fit: cover; height: 400px; }
+  .img-badge { position: absolute; bottom: -15px; right: -15px; background: var(--secondary); border-radius: 16px; padding: 12px 20px; font-weight: 800; font-size: 0.9rem; color: var(--dark); box-shadow: 0 8px 25px rgba(255,210,63,0.4); }
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .feature-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px; background: var(--light-bg); border-radius: 12px; transition: transform 0.2s; }
+  .feature-item:hover { transform: translateX(5px); }
+  .feature-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .fi-o { background: rgba(255,107,53,0.15); } .fi-g { background: rgba(6,214,160,0.15); } .fi-b { background: rgba(17,138,178,0.15); } .fi-p { background: rgba(123,47,190,0.15); }
+  .feature-text h4 { font-weight: 700; font-size: 0.95rem; color: var(--dark); }
+  .feature-text p { font-size: 0.85rem; color: #777; margin-top: 2px; }
+
+  .curriculum { background: var(--light-bg); }
+  .curriculum-header { text-align: center; margin-bottom: 3rem; }
+  .curriculum-header .section-desc { margin: 0 auto; }
+  .lessons-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .lesson-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.07); transition: all 0.3s; cursor: pointer; border-top: 4px solid transparent; }
+  .lesson-card:hover { transform: translateY(-6px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+  .lesson-img { width: 100%; height: 180px; object-fit: cover; display: block; }
+  .lesson-body { padding: 1.25rem; }
+  .lesson-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+  .lesson-num { background: var(--primary); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; }
+  .lesson-level { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 50px; }
+  .lv-b { background: rgba(6,214,160,0.15); color: #06A87A; } .lv-m { background: rgba(255,171,25,0.15); color: #CC8900; } .lv-a { background: rgba(255,107,53,0.15); color: #CC4A1A; }
+  .lesson-title { font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 1.05rem; color: var(--dark); margin-bottom: 0.5rem; line-height: 1.3; }
+  .lesson-desc { font-size: 0.85rem; color: #888; line-height: 1.5; margin-bottom: 1rem; }
+  .lesson-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid #f0f0f0; }
+  .lesson-time { font-size: 0.8rem; color: #aaa; font-weight: 600; }
+  .lesson-btn { background: var(--dark); color: white; border: none; padding: 7px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .lesson-btn:hover { background: var(--primary); }
+
+  .interface-section { background: white; }
+  .interface-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .interface-img img { width: 100%; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); object-fit: cover; height: 380px; }
+  .parts-list { display: flex; flex-direction: column; gap: 1.2rem; }
+  .part-item { display: flex; gap: 1.2rem; align-items: flex-start; padding: 1.2rem; border-radius: 16px; border: 2px solid transparent; transition: all 0.3s; cursor: pointer; }
+  .part-item:hover { border-color: var(--primary); background: rgba(255,107,53,0.04); }
+  .part-number { min-width: 36px; height: 36px; border-radius: 10px; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; }
+  .part-info h4 { font-weight: 800; color: var(--dark); margin-bottom: 3px; }
+  .part-info p { font-size: 0.85rem; color: #777; line-height: 1.5; }
+
+  .blocks-section { background: linear-gradient(135deg, var(--dark) 0%, #0F3460 100%); padding: 5rem 2rem; color: white; }
+  .blocks-header { text-align: center; margin-bottom: 3rem; }
+  .blocks-header .section-title { color: white; }
+  .blocks-header .section-desc { color: rgba(255,255,255,0.7); margin: 0 auto; }
+  .blocks-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+  .block-category { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.5rem; transition: all 0.3s; }
+  .block-category:hover { background: rgba(255,255,255,0.12); transform: translateY(-4px); }
+  .block-color { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1rem; }
+  .block-category h3 { font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
+  .block-category p { font-size: 0.8rem; color: rgba(255,255,255,0.6); line-height: 1.5; }
+  .block-examples { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 5px; }
+  .block-tag { padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; color: white; }
+
+  .projects-section { background: var(--light-bg); }
+  .projects-header { text-align: center; margin-bottom: 3rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .project-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: all 0.3s; }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+  .project-img { width: 100%; height: 200px; object-fit: cover; }
+  .project-body { padding: 1.25rem; }
+  .project-type { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--primary); margin-bottom: 0.5rem; }
+  .project-title { font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 1.05rem; color: var(--dark); margin-bottom: 0.5rem; }
+  .project-desc { font-size: 0.85rem; color: #888; line-height: 1.5; }
+
+  .steps-section { background: white; }
+  .steps-wrapper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; position: relative; margin-top: 3rem; }
+  .steps-wrapper::before { content: ''; position: absolute; top: 50px; left: 12.5%; right: 12.5%; height: 3px; background: linear-gradient(90deg, var(--primary), var(--accent)); z-index: 0; }
+  .step { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 1rem; position: relative; z-index: 1; }
+  .step-circle { width: 100px; height: 100px; border-radius: 50%; overflow: hidden; border: 4px solid white; box-shadow: 0 8px 30px rgba(0,0,0,0.15); margin-bottom: 1rem; }
+  .step-circle img { width: 100%; height: 100%; object-fit: cover; }
+  .step-num { position: absolute; top: -8px; right: calc(50% - 58px); background: var(--primary); color: white; width: 26px; height: 26px; border-radius: 50%; font-size: 0.75rem; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 2px solid white; }
+  .step h4 { font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 0.95rem; color: var(--dark); margin-bottom: 0.4rem; }
+  .step p { font-size: 0.8rem; color: #888; line-height: 1.5; }
+
+  .testimonials { background: linear-gradient(135deg, #7B2FBE 0%, #4C97FF 100%); padding: 5rem 2rem; }
+  .testimonials-header { text-align: center; color: white; margin-bottom: 3rem; }
+  .testimonials-header .section-title { color: white; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .testimonial-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 1.5rem; }
+  .testimonial-top { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+  .testimonial-avatar { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.3); }
+  .testimonial-name { color: white; font-weight: 700; }
+  .testimonial-age { color: rgba(255,255,255,0.6); font-size: 0.8rem; }
+  .stars { color: var(--secondary); font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .testimonial-text { color: rgba(255,255,255,0.85); font-size: 0.9rem; line-height: 1.6; font-style: italic; }
+
+  .faq-section { background: var(--light-bg); }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; }
+  .faq-item { background: white; border-radius: 16px; padding: 1.5rem; cursor: pointer; border: 2px solid transparent; transition: all 0.3s; }
+  .faq-item:hover, .faq-item.open { border-color: var(--primary); }
+  .faq-q { display: flex; align-items: center; justify-content: space-between; font-weight: 700; color: var(--dark); font-size: 0.95rem; }
+  .faq-icon { font-size: 1.2rem; transition: transform 0.3s; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a { font-size: 0.85rem; color: #777; line-height: 1.6; margin-top: 0.75rem; display: none; }
+  .faq-item.open .faq-a { display: block; }
+
+  .cta-section { background: linear-gradient(135deg, var(--primary) 0%, #e55a2b 100%); padding: 5rem 2rem; text-align: center; position: relative; overflow: hidden; }
+  .cta-section::before { content: '🐱'; position: absolute; font-size: 15rem; opacity: 0.08; top: -2rem; right: 5%; line-height: 1; }
+  .cta-section h2 { font-family: 'Baloo 2', cursive; font-size: 3rem; font-weight: 800; color: white; margin-bottom: 1rem; }
+  .cta-section p { color: rgba(255,255,255,0.85); font-size: 1.1rem; margin-bottom: 2.5rem; }
+  .btn-white { background: white; color: var(--primary); padding: 16px 40px; border-radius: 50px; font-weight: 800; font-size: 1.05rem; text-decoration: none; transition: all 0.3s; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+  .btn-white:hover { transform: translateY(-3px); box-shadow: 0 15px 45px rgba(0,0,0,0.3); }
+
+  footer { background: var(--dark); color: rgba(255,255,255,0.7); padding: 3rem 2rem; text-align: center; }
+  .footer-logo { font-family: 'Baloo 2', cursive; font-size: 1.5rem; font-weight: 800; color: white; margin-bottom: 1rem; }
+  .footer-logo span { color: var(--secondary); }
+  footer p { font-size: 0.85rem; line-height: 1.6; }
+  .footer-links { display: flex; gap: 2rem; justify-content: center; margin: 1.5rem 0; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--secondary); }
+
+  .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); z-index: 2000; align-items: center; justify-content: center; padding: 2rem; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: white; border-radius: 24px; padding: 2.5rem; max-width: 600px; width: 100%; position: relative; max-height: 90vh; overflow-y: auto; }
+  .modal-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #aaa; }
+  .modal-img { width: 100%; height: 220px; object-fit: cover; border-radius: 16px; margin-bottom: 1.5rem; }
+  .modal-title { font-family: 'Baloo 2', cursive; font-size: 1.5rem; font-weight: 800; color: var(--dark); margin-bottom: 0.75rem; }
+  .modal-content p { color: #666; line-height: 1.7; font-size: 0.95rem; margin-bottom: 1rem; }
+  .step-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
+  .step-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 0.9rem; color: #555; }
+  .step-list li span:first-child { background: var(--primary); color: white; min-width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; flex-shrink: 0; }
+  .scratch-code { background: var(--dark); border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: 1.5rem; }
+  .scb { display: inline-block; padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; color: white; margin: 3px; }
+
+  .progress-bar-wrapper { background: white; border-top: 1px solid #f0f0f0; padding: 0.75rem 2rem; position: sticky; bottom: 0; z-index: 100; display: flex; align-items: center; gap: 1.5rem; box-shadow: 0 -4px 20px rgba(0,0,0,0.08); }
+  .progress-label { font-weight: 700; font-size: 0.85rem; color: var(--dark); white-space: nowrap; }
+  .progress-bar-bg { flex: 1; height: 10px; background: #f0f0f0; border-radius: 50px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 50px; width: 0%; transition: width 1s ease; }
+  .progress-text { font-size: 0.8rem; color: #aaa; font-weight: 600; white-space: nowrap; }
+
+  @media (max-width: 900px) {
+    .hero-content, .what-grid, .interface-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.5rem; }
+    .lessons-grid, .projects-grid, .testimonials-grid { grid-template-columns: 1fr 1fr; }
+    .blocks-grid { grid-template-columns: 1fr 1fr; }
+    .steps-wrapper { grid-template-columns: 1fr 1fr; }
+    .steps-wrapper::before { display: none; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .scratch-blocks { display: none; }
+  }
+  @media (max-width: 600px) {
+    .lessons-grid, .projects-grid, .testimonials-grid, .blocks-grid, .steps-wrapper { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1rem; }
+    .hero-buttons { flex-direction: column; }
+    .section-title { font-size: 1.8rem; }
+  }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeInUp 0.7s ease forwards; }
+  .d1 { animation-delay: 0.1s; opacity: 0; } .d2 { animation-delay: 0.25s; opacity: 0; } .d3 { animation-delay: 0.4s; opacity: 0; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">🐱 Scratch<span>AZ</span></a>
+  <ul class="nav-links">
+    <li><a href="#scratch-nedir">Scratch Nədir?</a></li>
+    <li><a href="#dersler">Dərslər</a></li>
+    <li><a href="#interfeys">İnterfeys</a></li>
+    <li><a href="#bloklar">Bloklar</a></li>
+    <li><a href="#layiheler">Layihələr</a></li>
+    <li><a href="#basla" class="nav-cta">Başla 🚀</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="fade-in d1">
+      <div class="hero-badge">🇦🇿 Azərbaycanca &nbsp;·&nbsp; Tamamilə Pulsuz</div>
+      <h1>Scratch ilə<br><span class="highlight">Kodlaşdırmanı</span><br>Öyrən!</h1>
+      <p class="hero-desc">MIT tərəfindən hazırlanmış vizual proqramlaşdırma platforması. 8–16 yaş üçün ideal. Blokları birləşdir, oyunlar yarat, hekayələr canlandır!</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">9+</span><span class="stat-label">Dərs Modulu</span></div>
+        <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Layihə Nümunəsi</span></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Pulsuz</span></div>
+      </div>
+      <div class="hero-buttons">
+        <a href="#dersler" class="btn-primary">🚀 Öyrənməyə Başla</a>
+        <a href="#scratch-nedir" class="btn-outline">📖 Scratch Nədir?</a>
+      </div>
+    </div>
+    <div class="fade-in d2" style="display:flex;justify-content:center;">
+      <div class="hero-img-container">
+        <div class="scratch-blocks">
+          <div class="sblock" style="background:#FFAB19;color:#333">🚩 Bayraq tıklandığında</div>
+          <div class="sblock" style="background:#4C97FF">🔵 10 addım get</div>
+          <div class="sblock" style="background:#9966FF">🟣 "Salam!" de</div>
+          <div class="sblock" style="background:#CF63CF">🎵 Səs çal</div>
+          <div class="sblock" style="background:#FFAB19;color:#333">🔁 Həmişə təkrarla</div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&q=80" alt="Uşaqlar Scratch öyrənir" class="hero-main-img">
+        <div class="floating-card card1"><span style="font-size:1.5rem">🎮</span><div><strong>İlk Oyunum</strong><br><small>hazır oldu!</small></div></div>
+        <div class="floating-card card2"><span style="font-size:1.5rem">⭐</span><div><strong>+50 xal</strong><br><small>qazandın!</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS SCRATCH -->
+<section class="section what-scratch" id="scratch-nedir">
+  <div class="container">
+    <div class="what-grid">
+      <div class="what-img">
+        <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=600&q=80" alt="Scratch ekranı">
+        <div class="img-badge">🌍 MIT Laboratoriyası</div>
+      </div>
+      <div>
+        <div class="section-tag">Scratch Nədir?</div>
+        <h2 class="section-title">Kodlaşdırmaya<br>Əyləncəli Giriş</h2>
+        <p class="section-desc">Scratch, Massachusetts Texnologiya İnstitutu (MIT) tərəfindən hazırlanmış vizual proqramlaşdırma platformasıdır. Rəngli blokları sürükleyərək oyunlar, hekayələr və animasiyalar yarada bilərsiniz.</p>
+        <ul class="feature-list">
+          <li class="feature-item"><div class="feature-icon fi-o">🎨</div><div class="feature-text"><h4>Vizual Proqramlaşdırma</h4><p>Mətn yazmaq lazım deyil — blokları sadəcə sürüklə və birləşdir</p></div></li>
+          <li class="feature-item"><div class="feature-icon fi-g">🆓</div><div class="feature-text"><h4>Tamamilə Pulsuz</h4><p>scratch.mit.edu saytında hesab aç, dərhal başla</p></div></li>
+          <li class="feature-item"><div class="feature-icon fi-b">🌐</div><div class="feature-text"><h4>Brauzerdən İşləyir</h4><p>Heç bir proqram yükləmədən, istənilən cihazdan istifadə et</p></div></li>
+          <li class="feature-item"><div class="feature-icon fi-p">👥</div><div class="feature-text"><h4>Böyük Cəmiyyət</h4><p>100 milyondan çox layihə paylaşılıb, başqalarından öyrən</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="section curriculum" id="dersler">
+  <div class="container">
+    <div class="curriculum-header">
+      <div class="section-tag">Kurs Proqramı</div>
+      <h2 class="section-title">Addım-Addım Öyrən</h2>
+      <p class="section-desc">Sıfırdan başlayaraq öz oyunlarını yaradan səviyyəyə qədər strukturlaşdırılmış dərslər</p>
+    </div>
+    <div class="lessons-grid">
+      <div class="lesson-card" id="card1" onclick="openModal('modal1')">
+        <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=400&q=80" alt="Dərs 1" class="lesson-img">
+        <div class="lesson-body">
+          <div class="lesson-meta"><div class="lesson-num">1</div><span class="lesson-level lv-b">Başlanğıc</span></div>
+          <h3 class="lesson-title">Scratch-a Giriş: Hesab Açmaq</h3>
+          <p class="lesson-desc">Scratch saytına daxil ol, pulsuz hesab aç, ilk layihəni yarat</p>
+          <div class="lesson-footer"><span class="lesson-time">⏱ 20 dəq</span><button class="lesson-btn">Oxu →</button></div>
+        </div>
+      </div>
+      <div class="lesson-card" id="card2" onclick="openModal('modal2')">
+        <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=400&q=80" alt="Dərs 2" class="lesson-img">
+        <div class="lesson-body">
+          <div class="lesson-meta"><div class="lesson-num">2</div><span class="lesson-level lv-b">Başlanğıc</span></div>
+          <h3 class="lesson-title">İnterfeyslə Tanışlıq</h3>
+          <p class="lesson-desc">Səhnə, sprite, blok palitrası, kod sahəsi — hər hissəni tanı</p>
+          <div class="lesson-footer"><span class="lesson-time">⏱ 25 dəq</span><button class="lesson-btn">Oxu →</button></div>
+        </div>
+      </div>
+      <div class="lesson-card" id="card3" onclick="openModal('modal3')">
+        <img src="https://images.unsplash.com/photo-1614680376739-414d95ff43df?w=400&q=80" alt="Dərs 3" class="lesson-img">
+        <div class="lesson-body">
+          <div class="lesson-meta"><div class="lesson-num">3</div><span class="lesson-level lv-b">Başlanğıc</span></div>
+          <h3 class="lesson-title">İlk Hərəkətlər: Motion Blokları</h3>
+          <p class="lesson-desc">Spriteni hərəkət etdir, döndür, mərkəzə qaytar</p>
+          <div class="lesson-footer"><span class="lesson-time">⏱ 30 dəq</span><button class="lesson-btn">Oxu →</button></div>
+        </div>
+      </div>
+      <div class="lesson-card" id="card4" onclick="openModal('modal4')">
+        <img src="https://images.unsplash.com/photo-1534670007418-fbb7f6cf32c3?w=400&q=80" alt="Dərs 4" class="lesson-img">
+        <div class="lesson-body">
+          <div class="lesson-meta"><div class="lesson-num">4</div><span class="lesson-level lv-b">Başlanğıc</span></div>
+          <h3 class="lesson-title">Görünüş: Looks Blokları</h3>
+          <p class="lesson-desc">Spritin görünüşünü dəyiş, söylə, boyutunu artır/azalt</p>
+          <div class="lesson-footer"><span class="lesson-time">⏱ 25 dəq</span><button class="lesson-btn">Oxu →</button></div>
+        </div>
+      </div>
+      <div class="lesson-card" id="card5" onclick="openModal('modal5')">
+        <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=400&q=80" alt="Dərs 5" class="lesson-img">
+        <div class="lesson-body">
+          <div class="lesson-meta"><div class="lesson-num">5</div><span class="lesson-level lv-m">Orta</span></div>
+          <h3 class="lesson-title">Hadisələr: Events & Control</h3>
+          <p class="lesson-desc">Klaviatura və siçan hadisələrini idarə et, dövri əmrlər yaz</p>
+          <div class="lesson-footer"><span class="lesson-time">⏱ 35 dəq</span><button class="lesson-btn">Oxu →</button></div>
+        </div>
+      </div>
+      <div class="lesson-card" id="card6" onclick="openModal('modal6')">
+        <img src="https://images.unsplash.com/photo-1604869515882-4d10fa4b0492?w=400&q=80" alt="Dərs 6" class="lesson-img">
+        <div class="lesson-body">
+          <div class="lesson-meta"><div class="lesson-num">6</div><span class="lesson-level lv-m">Orta</span></div>
+          <h3 class="lesson-title">Dəyişənlər və Xal Sistemi</h3>
+          <p class="lesson-desc">Xal sayacı yarat, dəyişənlərlə ədədi hesablamalar et</p>
+          <div class="lesson-footer"><span class="lesson-time">⏱ 40 dəq</span><button class="lesson-btn">Oxu →</button></div>
+        </div>
+      </div>
+      <div class="lesson-card" id="card7" onclick="openModal('modal7')">
+        <img src="https://images.unsplash.com/photo-1547082299-de196ea013d6?w=400&q=80" alt="Dərs 7" class="lesson-img">
+        <div class="lesson-body">
+          <div class="lesson-meta"><div class="lesson-num">7</div><span class="lesson-level lv-m">Orta</span></div>
+          <h3 class="lesson-title">Şərtlər: If-Else Məntiqi</h3>
+          <p class="lesson-desc">Əgər-onda məntiqi ilə smart proqramlar yaz</p>
+          <div class="lesson-footer"><span class="lesson-time">⏱ 40 dəq</span><button class="lesson-btn">Oxu →</button></div>
+        </div>
+      </div>
+      <div class="lesson-card" id="card8" onclick="openModal('modal8')">
+        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&q=80" alt="Dərs 8" class="lesson-img">
+        <div class="lesson-body">
+          <div class="lesson-meta"><div class="lesson-num">8</div><span class="lesson-level lv-m">Orta</span></div>
+          <h3 class="lesson-title">Toqquşma: Sprite Əlaqəsi</h3>
+          <p class="lesson-desc">Spritelər arasında toqquşma yoxla, oyun mexanikası yarat</p>
+          <div class="lesson-footer"><span class="lesson-time">⏱ 45 dəq</span><button class="lesson-btn">Oxu →</button></div>
+        </div>
+      </div>
+      <div class="lesson-card" id="card9" onclick="openModal('modal9')">
+        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&q=80" alt="Dərs 9" class="lesson-img">
+        <div class="lesson-body">
+          <div class="lesson-meta"><div class="lesson-num">9</div><span class="lesson-level lv-a">İrəliləmiş</span></div>
+          <h3 class="lesson-title">Animasiya: Kostüm Dəyişimi</h3>
+          <p class="lesson-desc">Sprite kostümlərini dəyiş, canlı animasiyalar yarat</p>
+          <div class="lesson-footer"><span class="lesson-time">⏱ 50 dəq</span><button class="lesson-btn">Oxu →</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERFACE -->
+<section class="section interface-section" id="interfeys">
+  <div class="container">
+    <div class="interface-grid">
+      <div>
+        <div class="section-tag">İnterfeys Bələdçisi</div>
+        <h2 class="section-title">Scratch Ekranını Tanı</h2>
+        <p class="section-desc">Scratch-ın hər hissəsi öz rolunu oynayır. Bu bölmədə nə harada olduğunu öyrənəcəksiniz.</p>
+        <div class="parts-list">
+          <div class="part-item"><div class="part-number">1</div><div class="part-info"><h4>🎬 Səhnə (Stage)</h4><p>Proqramının nəticəsinin göründüyü yer. 480×360 piksel ölçüsündədir.</p></div></div>
+          <div class="part-item"><div class="part-number">2</div><div class="part-info"><h4>🧩 Blok Palitrası</h4><p>Rəngli proqramlaşdırma bloklarının siyahısı. Sol tərəfdə yerləşir.</p></div></div>
+          <div class="part-item"><div class="part-number">3</div><div class="part-info"><h4>💻 Kod Sahəsi</h4><p>Blokları buraya sürükleyərək proqramını qurursan. Ortada yerləşir.</p></div></div>
+          <div class="part-item"><div class="part-number">4</div><div class="part-info"><h4>🐱 Sprite Siyahısı</h4><p>Bütün personajlarının siyahısı. Aşağıda yerləşir, yenisini əlavə edə bilərsən.</p></div></div>
+        </div>
+      </div>
+      <div class="interface-img">
+        <img src="https://images.unsplash.com/photo-1587620962725-abab19836100?w=600&q=80" alt="Scratch interfeysi">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCKS -->
+<section class="blocks-section" id="bloklar">
+  <div class="container">
+    <div class="blocks-header">
+      <div class="section-tag" style="background:rgba(255,210,63,0.2);color:var(--secondary)">Blok Növləri</div>
+      <h2 class="section-title">Scratch Bloklarını Tanı</h2>
+      <p class="section-desc">Hər rəngin öz mənası var. Bu bloklarla istənilən proqramı qura bilərsiniz.</p>
+    </div>
+    <div class="blocks-grid">
+      <div class="block-category"><div class="block-color" style="background:rgba(76,151,255,0.2)">🔵</div><h3>Hərəkət (Motion)</h3><p>Spritini istiqamətləndir, hərəkət etdir, koordinat tənzimləmə yap</p><div class="block-examples"><span class="block-tag" style="background:#4C97FF">10 addım get</span><span class="block-tag" style="background:#4C97FF">sağa dön</span><span class="block-tag" style="background:#4C97FF">x/y mövqeyi</span></div></div>
+      <div class="block-category"><div class="block-color" style="background:rgba(153,102,255,0.2)">🟣</div><h3>Görünüş (Looks)</h3><p>Sprite görünüşünü, söyləmə balonlarını, kostyumları idarə et</p><div class="block-examples"><span class="block-tag" style="background:#9966FF">de "Salam"</span><span class="block-tag" style="background:#9966FF">böyüt</span><span class="block-tag" style="background:#9966FF">gizlə</span></div></div>
+      <div class="block-category"><div class="block-color" style="background:rgba(207,99,207,0.2)">🎵</div><h3>Səs (Sound)</h3><p>Musiqi çal, səs effektləri əlavə et, mikrofondan giriş al</p><div class="block-examples"><span class="block-tag" style="background:#CF63CF">səs çal</span><span class="block-tag" style="background:#CF63CF">nota çal</span><span class="block-tag" style="background:#CF63CF">sükut</span></div></div>
+      <div class="block-category"><div class="block-color" style="background:rgba(255,171,25,0.2)">🟡</div><h3>Hadisələr (Events)</h3><p>Bayraq tıklandığında, düymə basıldığında, mesaj gəldikdə...</p><div class="block-examples"><span class="block-tag" style="background:#FFAB19;color:#333">🚩 başla</span><span class="block-tag" style="background:#FFAB19;color:#333">boşluq bas</span><span class="block-tag" style="background:#FFAB19;color:#333">yayımla</span></div></div>
+      <div class="block-category"><div class="block-color" style="background:rgba(255,171,25,0.15)">🔁</div><h3>İdarəetmə (Control)</h3><p>Dövrülər, şərtlər, gözlə, klonu yarat — proqramın beyni</p><div class="block-examples"><span class="block-tag" style="background:#FFAB19;color:#333">həmişə</span><span class="block-tag" style="background:#FFAB19;color:#333">əgər...onda</span><span class="block-tag" style="background:#FFAB19;color:#333">gözlə</span></div></div>
+      <div class="block-category"><div class="block-color" style="background:rgba(89,192,89,0.2)">🟢</div><h3>Sensor (Sensing)</h3><p>Toxunuşu hiss et, mausun koordinatını al, zamana bax</p><div class="block-examples"><span class="block-tag" style="background:#5CB85C">toxundu?</span><span class="block-tag" style="background:#5CB85C">maus x</span><span class="block-tag" style="background:#5CB85C">timer</span></div></div>
+      <div class="block-category"><div class="block-color" style="background:rgba(89,192,89,0.15)">➕</div><h3>Riyaziyyat (Operators)</h3><p>Toplama, çıxma, müqayisə, məntiqi əməliyyatlar, təsadüfi ədəd</p><div class="block-examples"><span class="block-tag" style="background:#5CB85C">+ - × ÷</span><span class="block-tag" style="background:#5CB85C">= &lt; &gt;</span><span class="block-tag" style="background:#5CB85C">təsadüfi</span></div></div>
+      <div class="block-category"><div class="block-color" style="background:rgba(255,140,26,0.2)">📦</div><h3>Dəyişənlər (Variables)</h3><p>Dəyişən yarat, xal, can sayı kimi məlumatları saxla</p><div class="block-examples"><span class="block-tag" style="background:#FF8C1A">yarat</span><span class="block-tag" style="background:#FF8C1A">dəyiş</span><span class="block-tag" style="background:#FF8C1A">göstər</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section projects-section" id="layiheler">
+  <div class="container">
+    <div class="projects-header">
+      <div class="section-tag">Nümunə Layihələr</div>
+      <h2 class="section-title">Nələr Yarada Bilərsən?</h2>
+      <p class="section-desc">Kursun sonunda bu kimi layihələri özün hazırlaya biləcəksən</p>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card"><img src="https://images.unsplash.com/photo-1556742031-c6961e8560b0?w=400&q=80" alt="Oyun" class="project-img"><div class="project-body"><div class="project-type">🎮 Oyun</div><h3 class="project-title">Əşya Tut Oyunu</h3><p class="project-desc">Yuxarıdan düşən əşyaları tut, xal qazanaqla! Events + Variables + Sensing blokları istifadə olunur.</p></div></div>
+      <div class="project-card"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&q=80" alt="Labirent" class="project-img"><div class="project-body"><div class="project-type">🧩 Puzzle</div><h3 class="project-title">Labirent Oyunu</h3><p class="project-desc">Klaviatura ilə sprite hərəkət etdir, divarlara toxunmadan çıxışı tap!</p></div></div>
+      <div class="project-card"><img src="https://images.unsplash.com/photo-1524503033411-c9566986fc8f?w=400&q=80" alt="Animasiya" class="project-img"><div class="project-body"><div class="project-type">🎬 Animasiya</div><h3 class="project-title">İnteraktiv Hekayə</h3><p class="project-desc">Personajları canlandır, dialoqlar yaz, öz animasiya filmini yarat!</p></div></div>
+      <div class="project-card"><img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=400&q=80" alt="Rəsm" class="project-img"><div class="project-body"><div class="project-type">🎨 Yaradıcılıq</div><h3 class="project-title">Rəsm Çəkmə Proqramı</h3><p class="project-desc">Maus ilə rəng seç, xətt çək, öz rəsm proqramını yarat. Pen blokları istifadə olunur.</p></div></div>
+      <div class="project-card"><img src="https://images.unsplash.com/photo-1574281428100-791b9a8aaaa6?w=400&q=80" alt="Quiz" class="project-img"><div class="project-body"><div class="project-type">❓ Quiz</div><h3 class="project-title">Bilik Yarışması</h3><p class="project-desc">Suallar ver, cavabları yoxla, nəticəni göstər. Operators + Variables istifadə olunur.</p></div></div>
+      <div class="project-card"><img src="https://images.unsplash.com/photo-1602576666092-bf6447a729fc?w=400&q=80" alt="Platformer" class="project-img"><div class="project-body"><div class="project-type">🏃 Platformer</div><h3 class="project-title">Atlama Oyunu</h3><p class="project-desc">Cazibə qüvvəsi, atlama fizikası, platformlara çıxma — tam platformer oyunu!</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="section steps-section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:1rem">
+      <div class="section-tag">Necə Başlamaq?</div>
+      <h2 class="section-title">4 Addımda Başla</h2>
+    </div>
+    <div class="steps-wrapper">
+      <div class="step"><div class="step-circle"><img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=200&q=80" alt="Addım 1"></div><span class="step-num">1</span><h4>Sayta Daxil Ol</h4><p>scratch.mit.edu saytını brauzerində aç</p></div>
+      <div class="step"><div class="step-circle"><img src="https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=200&q=80" alt="Addım 2"></div><span class="step-num">2</span><h4>Hesab Aç</h4><p>"Qoşul" düyməsinə basıb pulsuz hesab yarat</p></div>
+      <div class="step"><div class="step-circle"><img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=200&q=80" alt="Addım 3"></div><span class="step-num">3</span><h4>Layihə Yarat</h4><p>"Yarat" düyməsinə basıb boş layihə aç</p></div>
+      <div class="step"><div class="step-circle"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=200&q=80" alt="Addım 4"></div><span class="step-num">4</span><h4>Blokları Birləşdir</h4><p>Dərslərimizlə öyrənərək ilk proqramını yaz!</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="testimonials-header">
+      <div class="section-tag" style="background:rgba(255,255,255,0.15);color:white">Öyrənənlər Deyir</div>
+      <h2 class="section-title">Uğur Hekayələri</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card"><div class="testimonial-top"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=100&q=80" alt="Aysel" class="testimonial-avatar"><div><div class="testimonial-name">Aysel M.</div><div class="testimonial-age">11 yaş · Bakı</div></div></div><div class="stars">⭐⭐⭐⭐⭐</div><p class="testimonial-text">"Scratch sayəsində ilk oyunumu yaratdım! Blokları birləşdirmək çox əyləncəlidir. Artıq özüm yeni layihələr düşünürəm."</p></div>
+      <div class="testimonial-card"><div class="testimonial-top"><img src="https://images.unsplash.com/photo-1545167622-3a6ac756afa4?w=100&q=80" alt="Kənan" class="testimonial-avatar"><div><div class="testimonial-name">Kənan R.</div><div class="testimonial-age">13 yaş · Gəncə</div></div></div><div class="stars">⭐⭐⭐⭐⭐</div><p class="testimonial-text">"Dərslər çox aydın izah olunub. Mərhələ-mərhələ öyrənmək çox rahatdır. Artıq platformer oyunu yazdım!"</p></div>
+      <div class="testimonial-card"><div class="testimonial-top"><img src="https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=100&q=80" alt="Nigar" class="testimonial-avatar"><div><div class="testimonial-name">Nigar H.</div><div class="testimonial-age">10 yaş · Sumqayıt</div></div></div><div class="stars">⭐⭐⭐⭐⭐</div><p class="testimonial-text">"Azərbaycanca öyrənmək çox asandır! Mən dost üçün doğum günü animasiyası yaratdım, çox bəyəndi!"</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:1rem">
+      <div class="section-tag">Suallar-Cavablar</div>
+      <h2 class="section-title">Tez-tez Verilən Suallar</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Scratch-ı öyrənmək üçün neçə yaşında olmaq lazımdır? <span class="faq-icon">+</span></div><div class="faq-a">Scratch əsasən 8-16 yaş arası uşaqlar üçün hazırlanıb, lakin heç bir yaş məhdudiyyəti yoxdur. 7 yaşlı uşaqlar da, 40 yaşlı böyüklər də öyrənə bilər!</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Scratch-ı öyrənmək pulsuzdur? <span class="faq-icon">+</span></div><div class="faq-a">Bəli! Scratch tamamilə pulsuz, açıq mənbəli platformadır. Hesab açmaq, layihə yaratmaq, paylaşmaq — hamısı pulsuzdur.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Hansı cihazda istifadə edə bilərəm? <span class="faq-icon">+</span></div><div class="faq-a">Scratch brauzer üzərindən işləyir. Kompüter, noutbuk, tablet — hamısında istifadə edə bilərsiniz. Chrome, Firefox, Safari brauzerlərini tövsiyə edirik.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Scratch öyrəndikdən sonra nə edə bilərəm? <span class="faq-icon">+</span></div><div class="faq-a">Scratch-dan sonra Python, JavaScript kimi "real" proqramlaşdırma dillərini çox daha asan öyrənə bilərsiniz. Scratch proqramlaşdırma düşüncəsini formalaşdırır.</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Valideynlər uşaqlarına necə kömək edə bilər? <span class="faq-icon">+</span></div><div class="faq-a">Valideynlər uşaqların yanında oturub dərsləri birlikdə izləyə bilər. Scratch ailə dostudur — hər kəs öyrənə bilər!</div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Scratch layihələrimi paylaşa bilərəmmi? <span class="faq-icon">+</span></div><div class="faq-a">Bəli! scratch.mit.edu-da hesabınız varsa, layihənizi "Paylaş" düyməsi ilə bütün dünyaya göstərə bilərsiniz. Dünyada 100 milyondan çox layihə var!</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="basla">
+  <div class="container">
+    <h2>Hazırsan? Başlayaq! 🚀</h2>
+    <p>Azərbaycanca ən yaxşı Scratch kursuna indi qoşul — tamamilə pulsuz!</p>
+    <a href="#dersler" class="btn-white">🐱 İlk Dərsə Başla</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Scratch<span>AZ</span> 🐱</div>
+  <div class="footer-links">
+    <a href="#scratch-nedir">Scratch Nədir?</a>
+    <a href="#dersler">Dərslər</a>
+    <a href="#bloklar">Bloklar</a>
+    <a href="#layiheler">Layihələr</a>
+    <a href="https://scratch.mit.edu" target="_blank">Scratch.mit.edu →</a>
+  </div>
+  <p>Bu sayt MIT-in Scratch platformasını Azərbaycanca öyrətmək məqsədilə yaradılıb.<br>© 2024 ScratchAZ — Azərbaycanca Scratch Öyrənmə Platforması</p>
+</footer>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar-wrapper">
+  <span class="progress-label">📚 Kurs Proqresi:</span>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+  <span class="progress-text" id="progressText">0 / 9 dərs</span>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal1" onclick="closeModalOverlay(event,'modal1')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeM('modal1')">✕</button>
+    <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&q=80" class="modal-img" alt="">
+    <h2 class="modal-title">Dərs 1: Scratch-a Giriş</h2>
+    <div class="modal-content">
+      <p>Bu dərsdə Scratch saytına daxil olacaq, pulsuz hesab açacaq və ilk layihənizi yaradacaqsınız.</p>
+      <ul class="step-list">
+        <li><span>1</span><span>Brauzerinizdə <strong>scratch.mit.edu</strong> ünvanını açın</span></li>
+        <li><span>2</span><span>Yuxarı sağdakı <strong>"Qoşul"</strong> düyməsinə basın</span></li>
+        <li><span>3</span><span>İstifadəçi adı, şifrə və e-poçt daxil edin</span></li>
+        <li><span>4</span><span>Yuxarıdakı <strong>"Yarat"</strong> düyməsinə basın</span></li>
+        <li><span>5</span><span>Tebrik! İlk Scratch layihəniz açıldı 🎉</span></li>
+      </ul>
+      <div class="scratch-code">
+        <span class="scb" style="background:#FFAB19;color:#333">🚩 Bayraq tıklandığında</span><br>
+        <span class="scb" style="background:#9966FF">de "Salam, Scratch!" 2 saniyə</span>
+      </div>
+      <p>Yuxarıdakı kodu yazaraq "Salam Scratch!" deyən ilk proqramınızı tamamlayın!</p>
+    </div>
+    <button class="lesson-btn" style="padding:12px 24px;font-size:.9rem" onclick="markDone(1)">✅ Dərsi Tamamladım</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal2" onclick="closeModalOverlay(event,'modal2')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeM('modal2')">✕</button>
+    <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=600&q=80" class="modal-img" alt="">
+    <h2 class="modal-title">Dərs 2: İnterfeyslə Tanışlıq</h2>
+    <div class="modal-content">
+      <p>Scratch ekranı dörd əsas hissədən ibarətdir:</p>
+      <ul class="step-list">
+        <li><span>1</span><span><strong>Səhnə (Stage)</strong> — sağ yuxarıda. Burada proqramın işləyir</span></li>
+        <li><span>2</span><span><strong>Blok Palitrası</strong> — sol tərəfdə. Bütün bloklar burada</span></li>
+        <li><span>3</span><span><strong>Kod Sahəsi</strong> — ortada. Blokları bura sürüklə</span></li>
+        <li><span>4</span><span><strong>Sprite Siyahısı</strong> — aşağıda. Personajlarını idarə et</span></li>
+        <li><span>5</span><span>Yaşıl bayrağa bas — başlasın; qırmızı dairəyə bas — dayansın</span></li>
+      </ul>
+      <p>💡 Məsləhət: Blok üzərindən çıxdıqda onun nə etdiyini görə bilərsiniz.</p>
+    </div>
+    <button class="lesson-btn" style="padding:12px 24px;font-size:.9rem" onclick="markDone(2)">✅ Dərsi Tamamladım</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal3" onclick="closeModalOverlay(event,'modal3')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeM('modal3')">✕</button>
+    <img src="https://images.unsplash.com/photo-1614680376739-414d95ff43df?w=600&q=80" class="modal-img" alt="">
+    <h2 class="modal-title">Dərs 3: Motion Blokları</h2>
+    <div class="modal-content">
+      <p>Motion blokları mavi rənglidir. Spritin hərəkətini idarə edirlər.</p>
+      <ul class="step-list">
+        <li><span>1</span><span><strong>"10 addım get"</strong> — sprite irəli hərəkət edir</span></li>
+        <li><span>2</span><span><strong>"15 dərəcə sağa dön"</strong> — sprite dönür</span></li>
+        <li><span>3</span><span><strong>"Mövqeyə get x:0 y:0"</strong> — mərkəzə qayıdır</span></li>
+        <li><span>4</span><span>Aşağıdakı kodu yaz, yaşıl bayrağa bas:</span></li>
+      </ul>
+      <div class="scratch-code">
+        <span class="scb" style="background:#FFAB19;color:#333">🚩 Bayraq tıklandığında</span><br>
+        <span class="scb" style="background:#FFAB19;color:#333">həmişə</span><br>
+        <div style="margin-left:16px">
+          <span class="scb" style="background:#4C97FF">10 addım get</span><br>
+          <span class="scb" style="background:#5CB85C">kənarı dəydisə, sıçra</span>
+        </div>
+      </div>
+    </div>
+    <button class="lesson-btn" style="padding:12px 24px;font-size:.9rem" onclick="markDone(3)">✅ Dərsi Tamamladım</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal4" onclick="closeModalOverlay(event,'modal4')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeM('modal4')">✕</button>
+    <img src="https://images.unsplash.com/photo-1534670007418-fbb7f6cf32c3?w=600&q=80" class="modal-img" alt="">
+    <h2 class="modal-title">Dərs 4: Looks Blokları</h2>
+    <div class="modal-content">
+      <p>Looks blokları bənövşəyi rənglidir. Sprite-in görünüşünü dəyişdirir.</p>
+      <ul class="step-list">
+        <li><span>1</span><span><strong>'Salam!' de 2 saniyə</strong> — nitq balonu göstər</span></li>
+        <li><span>2</span><span><strong>Ölçünü 150% et</strong> — spriti böyüdür</span></li>
+        <li><span>3</span><span><strong>Növbəti kostyuma keç</strong> — animasiya effekti yaradır</span></li>
+      </ul>
+      <div class="scratch-code">
+        <span class="scb" style="background:#FFAB19;color:#333">🚩 Bayraq tıklandığında</span><br>
+        <span class="scb" style="background:#9966FF">de "Salam!" 2 saniyə</span><br>
+        <span class="scb" style="background:#9966FF">ölçünü 10 artır</span><br>
+        <span class="scb" style="background:#9966FF">de "Böyüdüm!" 1 saniyə</span>
+      </div>
+    </div>
+    <button class="lesson-btn" style="padding:12px 24px;font-size:.9rem" onclick="markDone(4)">✅ Dərsi Tamamladım</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal5" onclick="closeModalOverlay(event,'modal5')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeM('modal5')">✕</button>
+    <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=600&q=80" class="modal-img" alt="">
+    <h2 class="modal-title">Dərs 5: Events & Control</h2>
+    <div class="modal-content">
+      <p>Events blokları sarı, Control blokları portağalıdır. Proqramın "beyni" bunlardır!</p>
+      <ul class="step-list">
+        <li><span>1</span><span><strong>Bayraq tıklandığında</strong> — proqram başlayır</span></li>
+        <li><span>2</span><span><strong>Boşluq düyməsinə basıldığında</strong> — klaviatura hadisəsi</span></li>
+        <li><span>3</span><span><strong>Həmişə</strong> — bitməyən dövrü loop</span></li>
+      </ul>
+      <div class="scratch-code">
+        <span class="scb" style="background:#FFAB19;color:#333">sağ ox basıldığında</span><br>
+        <span class="scb" style="background:#4C97FF">x mövqeyini 10 artır</span><br><br>
+        <span class="scb" style="background:#FFAB19;color:#333">sol ox basıldığında</span><br>
+        <span class="scb" style="background:#4C97FF">x mövqeyini -10 artır</span>
+      </div>
+    </div>
+    <button class="lesson-btn" style="padding:12px 24px;font-size:.9rem" onclick="markDone(5)">✅ Dərsi Tamamladım</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal6" onclick="closeModalOverlay(event,'modal6')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeM('modal6')">✕</button>
+    <img src="https://images.unsplash.com/photo-1604869515882-4d10fa4b0492?w=600&q=80" class="modal-img" alt="">
+    <h2 class="modal-title">Dərs 6: Dəyişənlər</h2>
+    <div class="modal-content">
+      <p>Dəyişənlər məlumatları saxlayır. Xal sayacı, can sayı, timer — hamısı dəyişəndir!</p>
+      <ul class="step-list">
+        <li><span>1</span><span>Variables bölməsindən <strong>"Dəyişən yarat"</strong> düyməsinə bas</span></li>
+        <li><span>2</span><span>Adını <strong>"Xal"</strong> yazıb OK bas</span></li>
+        <li><span>3</span><span><strong>"Xalı 0 et"</strong> — başlanğıcda sıfırla</span></li>
+        <li><span>4</span><span><strong>"Xalı 1 artır"</strong> — hər düzgün hərəkətdə xal artır</span></li>
+      </ul>
+      <div class="scratch-code">
+        <span class="scb" style="background:#FFAB19;color:#333">🚩 Başladığında</span><br>
+        <span class="scb" style="background:#FF8C1A">Xalı 0 et</span><br>
+        <span class="scb" style="background:#FFAB19;color:#333">həmişə</span><br>
+        <div style="margin-left:16px">
+          <span class="scb" style="background:#5CB85C">əgər alma-ya toxundusa</span><br>
+          <span class="scb" style="background:#FF8C1A">Xalı 1 artır</span>
+        </div>
+      </div>
+    </div>
+    <button class="lesson-btn" style="padding:12px 24px;font-size:.9rem" onclick="markDone(6)">✅ Dərsi Tamamladım</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal7" onclick="closeModalOverlay(event,'modal7')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeM('modal7')">✕</button>
+    <img src="https://images.unsplash.com/photo-1547082299-de196ea013d6?w=600&q=80" class="modal-img" alt="">
+    <h2 class="modal-title">Dərs 7: If-Else Şərtləri</h2>
+    <div class="modal-content">
+      <p>"Əgər-onda" məntiqi proqramları smart edir. Müəyyən şərt yerinə gəlsə nə olsun?</p>
+      <ul class="step-list">
+        <li><span>1</span><span><strong>əgər...onda</strong> — şərt doğrusa blok işlər</span></li>
+        <li><span>2</span><span><strong>əgər...onda...yoxsa</strong> — iki seçim</span></li>
+        <li><span>3</span><span>Şərtlər: x > 200, toxundu?, düymə basıldı?</span></li>
+      </ul>
+      <div class="scratch-code">
+        <span class="scb" style="background:#FFAB19;color:#333">həmişə</span><br>
+        <div style="margin-left:16px">
+          <span class="scb" style="background:#FFAB19;color:#333">əgər xal > 10 onda</span><br>
+          <div style="margin-left:16px">
+            <span class="scb" style="background:#9966FF">de "Qazandın! 🎉" 2 saniyə</span><br>
+            <span class="scb" style="background:#FFAB19;color:#333">hamısını dayandır</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="lesson-btn" style="padding:12px 24px;font-size:.9rem" onclick="markDone(7)">✅ Dərsi Tamamladım</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal8" onclick="closeModalOverlay(event,'modal8')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeM('modal8')">✕</button>
+    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&q=80" class="modal-img" alt="">
+    <h2 class="modal-title">Dərs 8: Sprite Toqquşması</h2>
+    <div class="modal-content">
+      <p>Spritelər bir-birinə toxunduğunu yoxlamaq oyun mexanikasının əsasıdır!</p>
+      <ul class="step-list">
+        <li><span>1</span><span>Sensing bölməsindən <strong>"...a toxundumu?"</strong> blokunu tap</span></li>
+        <li><span>2</span><span>Açılan siyahıdan hansı sprite-ə toxunacağını seç</span></li>
+        <li><span>3</span><span>Bu bloku if şərtinin içinə qoy</span></li>
+        <li><span>4</span><span>Toqquşma olduqda xal artır və ya can azalt!</span></li>
+      </ul>
+      <div class="scratch-code">
+        <span class="scb" style="background:#FFAB19;color:#333">həmişə</span><br>
+        <div style="margin-left:16px">
+          <span class="scb" style="background:#FFAB19;color:#333">əgər Top-a toxundusa onda</span><br>
+          <div style="margin-left:16px">
+            <span class="scb" style="background:#FF8C1A">Xalı 1 artır</span><br>
+            <span class="scb" style="background:#CF63CF">Xoş səs çal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="lesson-btn" style="padding:12px 24px;font-size:.9rem" onclick="markDone(8)">✅ Dərsi Tamamladım</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal9" onclick="closeModalOverlay(event,'modal9')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeM('modal9')">✕</button>
+    <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&q=80" class="modal-img" alt="">
+    <h2 class="modal-title">Dərs 9: Animasiya Yaratmaq</h2>
+    <div class="modal-content">
+      <p>Kostüm dəyişdirərək canlı animasiyalar yaratmaq mümkündür!</p>
+      <ul class="step-list">
+        <li><span>1</span><span>Sprite seçib <strong>"Kostyumlar"</strong> sekmesine get</span></li>
+        <li><span>2</span><span>Bir neçə fərqli kostyum əlavə et</span></li>
+        <li><span>3</span><span><strong>"Növbəti kostyuma keç"</strong> blokunu dövrü ilə birləşdir</span></li>
+        <li><span>4</span><span>Hərəkət blokları ilə kostyum dəyişimini birləşdir</span></li>
+      </ul>
+      <div class="scratch-code">
+        <span class="scb" style="background:#FFAB19;color:#333">🚩 Başladığında</span><br>
+        <span class="scb" style="background:#FFAB19;color:#333">həmişə</span><br>
+        <div style="margin-left:16px">
+          <span class="scb" style="background:#9966FF">növbəti kostyuma keç</span><br>
+          <span class="scb" style="background:#4C97FF">10 addım get</span><br>
+          <span class="scb" style="background:#FFAB19;color:#333">0.1 saniyə gözlə</span>
+        </div>
+      </div>
+      <p>🏆 Tebrik edirik! 9 dərsi tamamladınız. Artıq öz oyunlarınızı yarada bilərsiniz!</p>
+    </div>
+    <button class="lesson-btn" style="padding:12px 24px;font-size:.9rem" onclick="markDone(9)">🏆 Kursu Tamamladım!</button>
+  </div>
+</div>
+
+<script>
+  let completedLessons = new Set();
+
+  function markDone(n) {
+    completedLessons.add(n);
+    updateProgress();
+    closeM('modal'+n);
+    const card = document.getElementById('card'+n);
+    if (card) {
+      card.style.borderTop = '4px solid #06D6A0';
+      const btn = card.querySelector('.lesson-btn');
+      if (btn) { btn.textContent = '✅ Tamamlandı'; btn.style.background = '#06D6A0'; }
+    }
+    if (n === 9) setTimeout(() => alert('🏆 Təbrik edirik! Bütün dərsləri tamamladınız! Artıq öz Scratch oyunlarınızı yarada bilərsiniz! 🎉'), 300);
+  }
+
+  function updateProgress() {
+    const pct = Math.round((completedLessons.size / 9) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressText').textContent = completedLessons.size + ' / 9 dərs';
+  }
+
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeM(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOverlay(e, id) {
+    if (e.target === document.getElementById(id)) closeM(id);
+  }
+
+  function toggleFaq(el) { el.classList.toggle('open'); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(m => {
+        m.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    }
+  });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.lesson-card, .block-category, .project-card, .testimonial-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
